@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ନୂତନ ବର୍ଷର ଶୁଭକାମନା ୨୦୨୬</title>
+    <style>
+        /* --- Base Styling & Background --- */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            /* A rich, deep divine gradient background */
+            background: linear-gradient(135deg, #1a0b2e, #3a1c71, #d76d77, #ffaf7b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden; /* Hide horizontal scrollbar due to flowers */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Glassmorphism Card Design --- */
+        .main-card {
+            position: relative;
+            z-index: 10; /* Ensure card is above flowers */
+            background: rgba(255, 255, 255, 0.1); /* Semi-transparent white */
+            backdrop-filter: blur(15px); /* The frosted glass effect */
+            -webkit-backdrop-filter: blur(15px); /* For Safari support */
+            border-radius: 25px;
+            border: 2px solid rgba(255, 215, 0, 0.3); /* Subtle gold border */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            padding: 30px 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 480px;
+            color: #fff;
+        }
+
+        /* --- Jagannath Image Styling --- */
+        .god-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            /* A glowing gold shadow around the deity */
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8), 0 0 50px rgba(255, 100, 0, 0.5);
+            border: 4px solid #ffd700;
+            margin-bottom: 20px;
+            animation: floatImage 4s ease-in-out infinite;
+        }
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- Typography --- */
+        h1 {
+            color: #ffd700; /* Gold color */
+            font-size: 2rem;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .sender-display {
+            font-size: 2.2rem;
+            color: #ff3e3e; /* Bright Red for name */
+            font-weight: bold;
+            text-shadow: 2px 2px 8px #fff;
+            margin: 15px 0;
+        }
+
+        .odia-wish {
+            font-size: 1.3rem;
+            color: #00ffcc; /* bright cyan */
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* --- Input Section --- */
+        .input-area {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        input {
+            width: 85%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.9);
+        }
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+        .btn:active { transform: scale(0.95); }
+        .btn-gen { background: linear-gradient(to right, #ffd700, #ff8c00); color: #000; box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4); }
+        .btn-wa { background: linear-gradient(to right, #25d366, #128c7e); color: white; display: none; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); }
+
+        /* --- Permanent Creator Footer --- */
+        .creator-footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+        .creator-footer b { color: #ffd700; font-size: 1.1rem; display: block; margin-bottom: 5px; }
+        .address-details { font-size: 0.8rem; opacity: 0.8; }
+
+        /* --- CSS for Flower Animation Elements --- */
+        #flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Ensure clicks go through to the card */
+            z-index: 1;
+            overflow: hidden;
+        }
+        .flower {
+            position: absolute;
+            top: -50px;
+            width: 20px;
+            height: 20px;
+            background-size: cover;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear forwards;
+        }
+        /* Define colors for the flower petals */
+        .f-red { background: radial-gradient(circle, #ff4d4d, #cc0000); }
+        .f-yellow { background: radial-gradient(circle, #ffd700, #ffcc00); }
+        .f-white { background: radial-gradient(circle, #ffffff, #e6e6e6); }
+        .f-pink { background: radial-gradient(circle, #ff66b2, #ff3399); }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="flower-container"></div>
+
+    <div class="main-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Lord_Jagannath_Balabhadra_Subhadra.jpg/320px-Lord_Jagannath_Balabhadra_Subhadra.jpg" alt="Lord Jagannath" class="god-image">
+        
+        <h1>ଶୁଭ ନୂତନ ବର୍ଷ ୨୦୨୬</h1>
+        
+        <p class="sender-display" id="sender-name">Biswajit</p>
+        
+        <div class="odia-wish">
+            ମହାପ୍ରଭୁ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଅପାର କରୁଣାରୁ <br>
+            ଏହି ନୂତନ ବର୍ଷ ଆପଣଙ୍କ ଜୀବନରେ <br>
+            ସୁଖ, ଶାନ୍ତି ଓ ସମୃଦ୍ଧି ଭରିଦେଉ । <br>
+            🙏 ଜୟ ଜଗନ୍ନାଥ 🙏
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ">
+            <button class="btn btn-gen" onclick="createMagicLink()">ଲିଙ୍କ୍ ତିଆରି କରନ୍ତୁ (Create Link)</button>
+            <a href="#" id="wa-share-btn" class="btn btn-wa" target="_blank">WhatsApp ରେ ସେୟାର କରନ୍ତୁ</a>
+        </div>
+
+        <div class="creator-footer">
+            <b>Website Created & Designed By: Biswajit</b>
+            <div class="address-details">
+                At: Kalapdar, Block: Kanas, <br>
+                Dist: Puri, Odisha, PIN: 752017
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Handle URL Name Display
+        const params = new URLSearchParams(window.location.search);
+        const urlName = params.get('n');
+        if (urlName) {
+            document.getElementById('sender-name').innerText = decodeURIComponent(urlName);
+        }
+
+        // 2. Link Generation Logic
+        function createMagicLink() {
+            const nameVal = document.getElementById('user-input').value;
+            if (nameVal) {
+                const baseUrl = window.location.href.split('?')[0];
+                const finalUrl = baseUrl + "?n=" + encodeURIComponent(nameVal);
+                
+                const waBtn = document.getElementById('wa-share-btn');
+                waBtn.style.display = "inline-block";
+                // Updated Odia message for WhatsApp
+                waBtn.href = "https://api.whatsapp.com/send?text=ଜୟ ଜଗନ୍ନାଥ! " + nameVal + " ଆପଣଙ୍କ ପାଇଁ ଏକ ସ୍ୱତନ୍ତ୍ର ନୂତନ ବର୍ଷର ଶୁଭେଚ୍ଛା ପଠାଇଛନ୍ତି। ଏଠାରେ କ୍ଲିକ୍ କରି ଦେଖନ୍ତୁ: " + finalUrl;
+                
+                alert("ଲିଙ୍କ୍ ପ୍ରସ୍ତୁତ! WhatsApp ବଟନ୍ କ୍ଲିକ୍ କରି ସେୟାର କରନ୍ତୁ।");
+            } else {
+                alert("ଦୟାକରି ପ୍ରଥମେ ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ।");
+            }
+        }
+
+        // 3. Flowering Animation Script
+        function createFlowers() {
+            const container = document.getElementById('flower-container');
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            
+            // Randomly pick a flower color class
+            const colors = ['f-red', 'f-yellow', 'f-white', 'f-pink'];
+            flower.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+
+            // Random position and size
+            flower.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 10 + 'px';
+            flower.style.width = size;
+            flower.style.height = size;
+            
+            // Random animation duration (between 3s and 8s)
+            flower.style.animationDuration = Math.random() * 5 + 3 + 's';
+            
+            container.appendChild(flower);
+
+            // Remove flower after it falls to keep website fast
+            setTimeout(() => {
+                flower.remove();
+            }, 8000);
+        }
+
+        // Start the flower rain (creates a new flower every 300ms)
+        setInterval(createFlowers, 300);
+    </script>
+</body>
+</html>
